@@ -3,84 +3,67 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mandi Price Tracker — Agri Vision AI</title>
+  <title>Agri Vision AI — Mandi Price Tracker</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <header class="site-header">
-    <div class="container header-inner">
+  <div class="page">
+    <header class="topbar">
       <div>
-        <span class="eyebrow">Agri Vision AI • Market Intelligence</span>
+        <p class="eyebrow">Agri Vision AI · Market Module</p>
         <h1>Mandi Price Tracker</h1>
       </div>
-      <span id="data-source-badge" class="badge">Sample Data</span>
-    </div>
-  </header>
+      <span class="badge" id="statusBadge">12/12/2026 Dataset</span>
+    </header>
 
-  <main class="container">
-    <section class="panel controls-panel" aria-label="Filter mandi prices">
-      <div class="grid-filters">
-        <div class="field">
-          <label for="state-input">State</label>
-          <input id="state-input" type="text" value="Karnataka" placeholder="e.g., Karnataka" />
-        </div>
+    <section class="search-card" aria-label="Search mandi prices">
+      <div class="field">
+        <label for="commodityInput">Commodity (Crop)</label>
+        <input
+          id="commodityInput"
+          type="text"
+          placeholder="e.g. tomato, red gram, maize"
+          autocomplete="off"
+        />
+      </div>
 
-        <div class="field">
-          <label for="district-input">District</label>
-          <input id="district-input" type="text" placeholder="e.g., Kalaburagi" />
-        </div>
-
-        <div class="field">
-          <label for="commodity-input">Commodity</label>
-          <input id="commodity-input" type="text" placeholder="e.g., Red Gram, Onion, Tomato" />
-        </div>
-
-        <div class="field">
-          <label for="api-key-input">data.gov.in API Key (Optional)</label>
-          <input id="api-key-input" type="password" placeholder="Paste key for live data" autocomplete="off" />
-        </div>
+      <div class="field">
+        <label for="locationInput">Location (District / Market / State)</label>
+        <input
+          id="locationInput"
+          type="text"
+          placeholder="e.g. Belagavi, Ramanagara, Karnataka"
+          autocomplete="off"
+        />
       </div>
 
       <div class="actions">
-        <button id="fetch-btn" type="button" class="btn btn-primary">Fetch Prices</button>
-        <button id="reset-btn" type="button" class="btn btn-secondary">Reset</button>
-      </div>
-      <p id="status-message" class="status-text" role="status">
-        Showing local sample prices. Add your data.gov.in API key to load live Agmarknet records.
-      </p>
-    </section>
-
-    <section class="panel table-panel" aria-label="Wholesale mandi price table">
-      <div class="table-header">
-        <h2>Daily Wholesale Rates (per Quintal)</h2>
-        <span id="record-count" class="muted">0 records</span>
-      </div>
-
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Commodity</th>
-              <th>Market</th>
-              <th>District / State</th>
-              <th>Min (₹)</th>
-              <th>Max (₹)</th>
-              <th>Modal (₹)</th>
-              <th>Arrival Date</th>
-            </tr>
-          </thead>
-          <tbody id="prices-body"></tbody>
-        </table>
+        <button type="button" id="searchBtn" class="btn-primary">Search Prices</button>
+        <button type="button" id="resetBtn" class="btn-secondary">Reset</button>
       </div>
     </section>
-  </main>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <span>Built for Agri Vision AI • Khushi Chillal</span>
-      <span>Source: Agmarknet via data.gov.in</span>
-    </div>
-  </footer>
+    <p class="helper-note" id="helperNote">
+      Showing 12/12/2026 Agmarknet records (prices in ₹ per quintal). Type a commodity and/or location to filter.
+    </p>
+
+    <section class="table-wrap" aria-label="Mandi price results">
+      <table>
+        <thead>
+          <tr>
+            <th>Commodity</th>
+            <th>Market &amp; District</th>
+            <th>Variety</th>
+            <th>Min (₹)</th>
+            <th>Modal (₹)</th>
+            <th>Max (₹)</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+        <tbody id="resultsBody"></tbody>
+      </table>
+    </section>
+  </div>
 
   <script src="app.js"></script>
 </body>
