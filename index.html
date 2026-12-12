@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mandi Price Tracker — Agri Vision AI</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div>
+        <span class="eyebrow">Agri Vision AI • Market Intelligence</span>
+        <h1>Mandi Price Tracker</h1>
+      </div>
+      <span id="data-source-badge" class="badge">Sample Data</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="panel controls-panel" aria-label="Filter mandi prices">
+      <div class="grid-filters">
+        <div class="field">
+          <label for="state-input">State</label>
+          <input id="state-input" type="text" value="Karnataka" placeholder="e.g., Karnataka" />
+        </div>
+
+        <div class="field">
+          <label for="district-input">District</label>
+          <input id="district-input" type="text" placeholder="e.g., Kalaburagi" />
+        </div>
+
+        <div class="field">
+          <label for="commodity-input">Commodity</label>
+          <input id="commodity-input" type="text" placeholder="e.g., Red Gram, Onion, Tomato" />
+        </div>
+
+        <div class="field">
+          <label for="api-key-input">data.gov.in API Key (Optional)</label>
+          <input id="api-key-input" type="password" placeholder="Paste key for live data" autocomplete="off" />
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="fetch-btn" type="button" class="btn btn-primary">Fetch Prices</button>
+        <button id="reset-btn" type="button" class="btn btn-secondary">Reset</button>
+      </div>
+      <p id="status-message" class="status-text" role="status">
+        Showing local sample prices. Add your data.gov.in API key to load live Agmarknet records.
+      </p>
+    </section>
+
+    <section class="panel table-panel" aria-label="Wholesale mandi price table">
+      <div class="table-header">
+        <h2>Daily Wholesale Rates (per Quintal)</h2>
+        <span id="record-count" class="muted">0 records</span>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Commodity</th>
+              <th>Market</th>
+              <th>District / State</th>
+              <th>Min (₹)</th>
+              <th>Max (₹)</th>
+              <th>Modal (₹)</th>
+              <th>Arrival Date</th>
+            </tr>
+          </thead>
+          <tbody id="prices-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Built for Agri Vision AI • Khushi Chillal</span>
+      <span>Source: Agmarknet via data.gov.in</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
